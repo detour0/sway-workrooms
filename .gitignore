@@ -1,3 +1,45 @@
-/target
-/.direnv
+# ============================================================
+# Secrets (general)
+# ============================================================
+.env
+.env.*
+.env-*
+*.env
+!.env.example
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.age
+id_rsa*
+id_ecdsa*
+id_ed25519*
+!*.pub
+.netrc
+.npmrc
+.pypirc
+credentials.json
+*_credentials.yaml
+*.secret
+*.secrets
+
+# ============================================================
+# OS / editor / local tooling
+# ============================================================
+.DS_Store
+Thumbs.db
 *.swp
+*.swo
+*~
+.direnv/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# ============================================================
+# Project
+# ============================================================
+/target
