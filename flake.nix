@@ -28,6 +28,10 @@
               rustfmt
               clippy
               rust-analyzer
+              # tools of the git hooks (bin/git_hooks); rustfmt is above
+              betterleaks
+              nixfmt
+              statix
             ];
             env = {
               # rust-analyzer and others need this variable

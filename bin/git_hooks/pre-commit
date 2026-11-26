@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# pre-commit: branch, large files, sensitive files, secrets, nix and rust formatting
+set -uo pipefail
+. "$(dirname "$0")/common.sh"
+devshell
+
+# sway-workrooms only: staged Rust files are rustfmt-formatted (edition from Cargo.toml).
+check_rust() {
+  local files f ed
+  mapfile -t files < <(staged_files '\.rs$')
+  [ ${#files[@]} -gt 0 ] || return 0
+  require rustfmt || return 0
+  ed=$(git show :Cargo.toml 2>/dev/null | sed -nE 's/^edition[[:space:]]*=[[:space:]]*"([0-9]+)".*/\1/p' | head -n1)
+  for f in "${files[@]}"; do
+    # rustfmt --check on stdin always exits 0, so compare its output with the staged file instead
+    git show ":$f" | rustfmt --edition "${ed:-2021}" --emit stdout 2>/dev/null | cmp -s - <(git show ":$f") ||
+      fail rustfmt "$f is not rustfmt-formatted (or doesn't parse)" "run cargo fmt, then git add"
+  done
+}
+
+check_protected_branch
+check_branch_name
+check_large_files
+check_sensitive_paths
+check_secrets
+check_nix
+check_rust
+
+finish
