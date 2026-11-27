@@ -38,7 +38,12 @@
               RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
             };
 
-            shellHook = "";
+            # Enables the git hooks (bin/git_hooks) in this clone; a no-op once they are.
+            shellHook = ''
+              if [ "$(git config --get core.hooksPath)" != bin/git_hooks ] && [ -d "$(git rev-parse --show-toplevel 2>/dev/null)/bin/git_hooks" ]; then
+                git config core.hooksPath bin/git_hooks && echo "git hooks enabled (core.hooksPath = bin/git_hooks)"
+              fi
+            '';
           };
       }
     );
