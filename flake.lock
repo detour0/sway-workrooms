@@ -18,6 +18,28 @@
         "type": "github"
       }
     },
+    "githooks": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "dir": "git-hooks",
+        "lastModified": 1795953439,
+        "narHash": "sha256-ApY2IvsTSpwEFXal1zCbYQf6BPNorF760lQom5ILVM8=",
+        "ref": "refs/heads/main",
+        "rev": "97024a91853f067a8b66dd47ee93cebc494554a5",
+        "revCount": 12,
+        "type": "git",
+        "url": "ssh://forgejo/homelab/templates.git"
+      },
+      "original": {
+        "dir": "git-hooks",
+        "type": "git",
+        "url": "ssh://forgejo/homelab/templates.git"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1776877367,
@@ -37,6 +59,7 @@
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
+        "githooks": "githooks",
         "nixpkgs": "nixpkgs"
       }
     },

@@ -1,6 +1,11 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # The central git hooks (templates/git-hooks). Bump: nix flake update githooks
+    githooks = {
+      url = "git+ssh://forgejo/homelab/templates.git?dir=git-hooks";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -9,6 +14,7 @@
       self,
       nixpkgs,
       flake-utils,
+      githooks,
       ...
     }:
     flake-utils.lib.eachDefaultSystem (
@@ -28,8 +34,7 @@
               rustfmt
               clippy
               rust-analyzer
-              # tools of the git hooks (bin/git_hooks); rustfmt is above
-              betterleaks
+              # tools of the repo hooks (bin/git_hooks); rustfmt is above
               nixfmt
               statix
             ];
@@ -38,12 +43,8 @@
               RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
             };
 
-            # Enables the git hooks (bin/git_hooks) in this clone; a no-op once they are.
-            shellHook = ''
-              if [ "$(git config --get core.hooksPath)" != bin/git_hooks ] && [ -d "$(git rev-parse --show-toplevel 2>/dev/null)/bin/git_hooks" ]; then
-                git config core.hooksPath bin/git_hooks && echo "git hooks enabled (core.hooksPath = bin/git_hooks)"
-              fi
-            '';
+            # Points core.hooksPath at the central git hooks (templates/git-hooks): main checkout, through direnv.
+            shellHook = "${githooks.packages.${system}.default}/lib/enable";
           };
       }
     );

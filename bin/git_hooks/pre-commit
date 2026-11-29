@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# pre-commit: branch, large files, sensitive files, secrets, nix and rust formatting
+# pre-commit, this repo's part (the central checks ran before it): nix and rust formatting
 set -uo pipefail
-. "$(dirname "$0")/common.sh"
+. "$HOOKS_LIB/common.sh"
+. "$HOOKS_LIB/../checks/nix.sh"
 devshell
 
 # sway-workrooms only: staged Rust files are rustfmt-formatted (edition from Cargo.toml).
@@ -18,11 +19,6 @@ check_rust() {
   done
 }
 
-check_protected_branch
-check_branch_name
-check_large_files
-check_sensitive_paths
-check_secrets
 check_nix
 check_rust
 
