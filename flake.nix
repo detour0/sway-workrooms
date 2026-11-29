@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     # The central git hooks (templates/git-hooks). Bump: nix flake update githooks
     githooks = {
       url = "git+ssh://forgejo/homelab/templates.git?dir=git-hooks";
