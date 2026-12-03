@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# ci, this repo's part of the pull request check (templates/git-hooks/lib/ci): runs after the replayed hooks, with
+# the PR's whole diff staged. cargo test when Rust code or its deps change.
+set -uo pipefail
+. "$HOOKS_LIB/common.sh"
+
+staged_files '\.rs$|^Cargo\.(toml|lock)$|^flake\.(nix|lock)$' >/dev/null || exit 0
+devshell
+require cargo || finish
+cargo test >&2 || fail test "cargo test failed (above)"
+
+finish
